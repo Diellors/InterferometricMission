@@ -243,8 +243,39 @@
   ],
   "fitness": -1.889946460440214,
   "initial_best": -1.8875669244497324,
+  "history": [
+    -1.8875669244497324,
+    -1.889946460440214
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
   "evaluations": 14148,
   "verification_evaluations": 2,
+  "lp_grid_search": {
+    "lp_calls": 25596,
+    "max_lp_calls": 50000,
+    "max_improvements": 5,
+    "epsilon": 1e-05,
+    "satellites_tested": 63,
+    "changes": [
+      {
+        "satellite": 22,
+        "epoch": 2,
+        "cell": [
+          19,
+          18,
+          0
+        ],
+        "fitness": -1.889946460440214,
+        "lp_calls": 9498
+      }
+    ],
+    "catalog_sizes": {
+      "2": 8820,
+      "0": 9261
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "no_improvement_in_catalog"
+  },
   "problem": "large-observatory-in-dro",
   "resumed_from": "results\\refine_nov29\\medium-sideways-equal.json",
   "solver_version": "9.15.6755",
