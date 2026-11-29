@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-dro",
   "x": [
     -0.8566321504833722,
     -0.9073288277330656,
@@ -242,5 +241,20 @@
     -3.7954596353836014,
     1.9076642699707067
   ],
-  "fitness": -1.8875669244497324
+  "fitness": -1.8875669244497324,
+  "initial_best": -1.8851873884592505,
+  "evaluations": 15005,
+  "problem": "large-observatory-in-dro",
+  "model": "independent-cr3bp-linearized-rk4-v1",
+  "population": 5,
+  "generations": 3000,
+  "seed": 2100,
+  "search_seconds": 34.10288110000147,
+  "target": -2.0,
+  "resumed_from": "results\\medium_target2\\alns2000\\result.json",
+  "observation_totals": [
+    1.893515764425937,
+    1.8958953004164187,
+    1.8875669244497324
+  ]
 }
