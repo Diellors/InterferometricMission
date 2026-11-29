@@ -243,8 +243,39 @@
   ],
   "fitness": -1.5484830458060679,
   "initial_best": -1.544913741820345,
+  "history": [
+    -1.544913741820345,
+    -1.5484830458060679
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
   "evaluations": 14450,
   "verification_evaluations": 2,
+  "lp_grid_search": {
+    "lp_calls": 25747,
+    "max_lp_calls": 50000,
+    "max_improvements": 10,
+    "epsilon": 1e-05,
+    "satellites_tested": 43,
+    "changes": [
+      {
+        "satellite": 2,
+        "epoch": 2,
+        "cell": [
+          19,
+          20,
+          13
+        ],
+        "fitness": -1.5484830458060679,
+        "lp_calls": 16402
+      }
+    ],
+    "catalog_sizes": {
+      "2": 7802,
+      "1": 2856
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "no_improvement_in_catalog"
+  },
   "problem": "large-observatory-in-halo",
   "resumed_from": "results\\lp_grid_search\\nov29-hard\\result.json",
   "solver_version": "9.15.6755",
