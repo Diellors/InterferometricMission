@@ -243,7 +243,12 @@
     1.9076642699707067
   ],
   "fitness": -1.8875669244497324,
+  "algorithm": "sideways-lp-grid-prototype",
   "initial_best": -1.8875669244497324,
+  "history": [
+    -1.8875669244497324,
+    -1.8875669244497324
+  ],
   "seed": 6000,
   "satellite": 12,
   "epoch": 2,
