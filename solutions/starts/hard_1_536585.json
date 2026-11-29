@@ -243,8 +243,38 @@
   ],
   "fitness": -1.5365853658536586,
   "initial_best": -1.5223081499107673,
+  "history": [
+    -1.5223081499107673,
+    -1.5365853658536586
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
   "evaluations": 2,
   "verification_evaluations": 2,
+  "lp_grid_search": {
+    "lp_calls": 9262,
+    "max_lp_calls": 50000,
+    "max_improvements": 1,
+    "epsilon": 1e-05,
+    "satellites_tested": 3,
+    "changes": [
+      {
+        "satellite": 2,
+        "epoch": 1,
+        "cell": [
+          0,
+          7,
+          0
+        ],
+        "fitness": -1.5365853658536586,
+        "lp_calls": 9262
+      }
+    ],
+    "catalog_sizes": {
+      "1": 2856
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "improvement_limit"
+  },
   "problem": "large-observatory-in-halo",
   "resumed_from": "C:\\Users\\Diellor\\Documents\\ChatGPT\\InterferometricMission\\solutions\\hard.json",
   "solver_version": "9.15.6755",
