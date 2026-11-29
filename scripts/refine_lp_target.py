@@ -87,3 +87,26 @@ def run_refinement(start, output, *, target=-1.57, stages=50, directions=48,
     return save_summary()
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--start', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--target', type=float, default=-1.57)
+    parser.add_argument('--stages', type=int, default=50)
+    parser.add_argument('--directions', type=int, default=48)
+    parser.add_argument('--seed', type=int, default=8200)
+    parser.add_argument('--lp-limit', type=int, default=60000)
+    parser.add_argument('--descent-improvements', type=int, default=10)
+    args = parser.parse_args(argv)
+    try:
+        summary = run_refinement(args.start, args.output, target=args.target, stages=args.stages,
+                                 directions=args.directions, seed=args.seed, lp_limit=args.lp_limit,
+                                 descent_improvements=args.descent_improvements)
+    except (OSError, UnicodeError, ValueError, RuntimeError, ImportError) as error:
+        parser.error(str(error))
+    print(f'Best={summary["best_fitness"]:.12f}; target reached={summary["target_reached"]}', flush=True)
+    return summary
+
+
+if __name__ == '__main__':
+    main()
