@@ -133,7 +133,7 @@ class _BudgetExhausted(Exception):
 
 
 def search(problem, incumbent, *, max_improvements=1, max_lp_calls=50000, epsilon=1e-5,
-           progress=None):
+           progress=None, catalog_cache=None):
     for name, value in [('max_improvements', max_improvements), ('max_lp_calls', max_lp_calls)]:
         if type(value) is not int or value < 1:
             raise ValueError(f'{name} must be a positive integer')
@@ -142,6 +142,7 @@ def search(problem, incumbent, *, max_improvements=1, max_lp_calls=50000, epsilo
     history, changes = [best.key[0]], []
     models, catalogs = {}, {}
     lp_calls, formation_scores, satellites_tested = 0, 1, 0
+    catalog_reuses = 0
     reason = 'improvement_limit'
     def query(model, cell, reference=None):
         nonlocal lp_calls
@@ -155,13 +156,20 @@ def search(problem, incumbent, *, max_improvements=1, max_lp_calls=50000, epsilo
             if epoch not in catalogs:
                 model = CellFeasibilityLP(problem, epoch, epsilon)
                 models[epoch] = model
-                catalog = {}
-                for cell in product(range(problem.grid_size), repeat=3):
-                    state = query(model, cell)
-                    if state is not None:
-                        catalog[cell] = state
-                    if progress is not None and lp_calls % 1000 == 0:
-                        progress(best, {'phase': 'catalog', 'lp_calls': lp_calls, 'epoch': epoch})
+                key = catalog_key(problem, epoch, epsilon)
+                if catalog_cache is not None and key in catalog_cache:
+                    catalog = catalog_cache[key]
+                    catalog_reuses += 1
+                else:
+                    catalog = {}
+                    for cell in product(range(problem.grid_size), repeat=3):
+                        state = query(model, cell)
+                        if state is not None:
+                            catalog[cell] = state
+                        if progress is not None and lp_calls % 1000 == 0:
+                            progress(best, {'phase': 'catalog', 'lp_calls': lp_calls, 'epoch': epoch})
+                    if catalog_cache is not None:
+                        catalog_cache[key] = catalog
                 catalogs[epoch] = catalog
             model, catalog = models[epoch], catalogs[epoch]
             minimum_count = min(sum(len(c) for c in planes) for planes in best.counts)
@@ -214,6 +222,7 @@ def search(problem, incumbent, *, max_improvements=1, max_lp_calls=50000, epsilo
             'verification_evaluations': 1+len(changes),
             'lp_grid_search': {'lp_calls': lp_calls, 'max_lp_calls': max_lp_calls,
                 'max_improvements': max_improvements, 'epsilon': epsilon,
+                'catalog_reuses': catalog_reuses,
                 'satellites_tested': satellites_tested, 'changes': changes,
                 'catalog_sizes': {str(e): len(c) for e, c in catalogs.items()},
                 'rejected_recoveries': sum(model.rejected_recoveries for model in models.values()),
