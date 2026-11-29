@@ -215,3 +215,7 @@ Të dyja vlerat përputhen edhe me tolerancë integrimi 1e-12; të 40 satelitët
 ruhen në secilën matje për të dy rastet. Objektivat Medium -1.90 dhe Hard
 -1.55 janë kaluar.
 
+Hard u përmirësua me vazhdime LP dhe me alternativa të reja të gjeneruara
+nga objektiva lineare të rastësishme. Medium kaloi përmes një lëvizjeje me
+fitness të barabartë, kërkimit LP dhe një faze përfundimtare ALNS me seed 7100.
+Shiko `docs/refinement_2026_11_29.md` për prejardhjen dhe komandat e riprodhimit.
