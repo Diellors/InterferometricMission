@@ -219,3 +219,13 @@ Hard u përmirësua me vazhdime LP dhe me alternativa të reja të gjeneruara
 nga objektiva lineare të rastësishme. Medium kaloi përmes një lëvizjeje me
 fitness të barabartë, kërkimit LP dhe një faze përfundimtare ALNS me seed 7100.
 Shiko `docs/refinement_2026_11_29.md` për prejardhjen dhe komandat e riprodhimit.
+
+## Hard mbi pragun 1.57
+
+Hard arriti **-1.5710886377156454**, nga -1.5508625817965496.
+Vlerësimi i plotë dhe kontrolli me tolerancë integrimi 1e-12 përputhen;
+të 40 satelitët ruhen në secilën matje. Medium mbetet -1.9018441403926234.
+
+Kërkimi kombinoi ALNS, LP me lëvizje anësore dhe katalogë të ripërdorshëm,
+pastaj një fazë përfundimtare ALNS me seed 8300. Shiko
+`docs/hard_target_1_57.md` për hapat dhe komandën e riprodhimit.
