@@ -16,8 +16,8 @@
   },
   "hard": {
     "target": -1.5,
-    "fitness": -1.5508625817965496,
-    "strict_fitness": -1.5508625817965496,
+    "fitness": -1.5710886377156454,
+    "strict_fitness": -1.5710886377156454,
     "verified": true,
     "file": "solutions/hard.json",
     "remaining": [
@@ -25,8 +25,8 @@
       40,
       40
     ],
-    "algorithm": "random-objective-lp-grid-search-v1",
-    "seed": 6000,
-    "reproduction_start": "solutions/starts/hard_1_549672.json"
+    "algorithm": "adaptive-large-neighborhood-search-v1",
+    "seed": 8300,
+    "reproduction_start": "solutions/starts/hard_1_566329.json"
   }
 }
