@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.9999900000000004,
     -0.07300589157486574,
@@ -242,5 +241,43 @@
     -0.34236403576964053,
     1.7037942487014028
   ],
-  "fitness": -1.5663295657346819
+  "fitness": -1.5663295657346819,
+  "initial_best": -1.5651397977394408,
+  "history": [
+    -1.5651397977394408,
+    -1.5663295657346819
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
+  "evaluations": 32048,
+  "verification_evaluations": 2,
+  "lp_grid_search": {
+    "lp_calls": 25285,
+    "max_lp_calls": 60000,
+    "max_improvements": 10,
+    "epsilon": 1e-05,
+    "catalog_reuses": 1,
+    "satellites_tested": 44,
+    "changes": [
+      {
+        "satellite": 3,
+        "epoch": 0,
+        "cell": [
+          16,
+          0,
+          10
+        ],
+        "fitness": -1.5663295657346819,
+        "lp_calls": 25258
+      }
+    ],
+    "catalog_sizes": {
+      "0": 9261,
+      "1": 2856
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "no_improvement_in_catalog"
+  },
+  "problem": "large-observatory-in-halo",
+  "resumed_from": "C:\\Users\\Diellor\\Documents\\ChatGPT\\InterferometricMission\\results\\hard_target157\\cached-lp\\17-vertex.json",
+  "search_seconds": 55.42571779998252
 }
