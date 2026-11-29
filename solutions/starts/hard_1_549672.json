@@ -242,5 +242,19 @@
     -0.4768351604310819,
     1.9863594567038692
   ],
-  "fitness": -1.5496728138013087
+  "fitness": -1.5496728138013087,
+  "initial_best": -1.5484830458060679,
+  "seed": 6000,
+  "satellite": 13,
+  "epoch": 1,
+  "cell": [
+    0,
+    0,
+    3
+  ],
+  "direction": 10,
+  "lp_calls": 9752,
+  "evaluations": 492,
+  "resumed_from": "results/lp_grid_search/nov29-hard-next/result.json",
+  "search_seconds": 2.1271844999864697
 }
