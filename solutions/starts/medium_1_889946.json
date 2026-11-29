@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-dro",
   "x": [
     -0.8566321504833722,
     -0.9073288277330656,
@@ -242,5 +241,18 @@
     -3.7954596353836014,
     1.9076642699707067
   ],
-  "fitness": -1.889946460440214
+  "fitness": -1.889946460440214,
+  "initial_best": -1.8875669244497324,
+  "evaluations": 14148,
+  "verification_evaluations": 2,
+  "problem": "large-observatory-in-dro",
+  "resumed_from": "results\\refine_nov29\\medium-sideways-equal.json",
+  "solver_version": "9.15.6755",
+  "search_seconds": 35.8778464999923,
+  "model": "independent-cr3bp-linearized-rk4-v1",
+  "observation_totals": [
+    1.889946460440214,
+    1.8970850684116596,
+    1.889946460440214
+  ]
 }
