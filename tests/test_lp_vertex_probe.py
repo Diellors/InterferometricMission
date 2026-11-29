@@ -66,3 +66,25 @@ class VertexProbeTests(unittest.TestCase):
         self.assertEqual(result['lp_vertex_search']['lp_calls'], 1)
         self.assertTrue(verify_record(result)['valid'])
 
+    def test_validation_and_output_overwrite_protection(self):
+        problem = load_problem('easy')
+        source = {'problem': 'tiny-observatory-in-dro', 'x': [0.]*30, 'fitness': -3/441}
+        for kwargs in [{'directions': 0}, {'lp_limit': False}, {'seed': True}]:
+            with self.assertRaises(ValueError):
+                find_move(problem, source, **kwargs)
+        with tempfile.TemporaryDirectory() as folder:
+            start = Path(folder) / 'start.json'
+            start.write_text(json.dumps(source), encoding='utf-8')
+            output = Path(folder) / 'result.json'
+            args = ['--start', str(start), '--output', str(output), '--lp-limit', '1']
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(args)
+            original = output.read_bytes()
+            self.assertTrue(verify_record(load_record(output))['valid'])
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                main(args)
+            self.assertEqual(output.read_bytes(), original)
+
+
+if __name__ == '__main__':
+    unittest.main()
