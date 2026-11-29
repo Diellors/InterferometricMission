@@ -27,6 +27,8 @@
     ],
     "algorithm": "adaptive-large-neighborhood-search-v1",
     "seed": 8300,
-    "reproduction_start": "solutions/starts/hard_1_566329.json"
+    "reproduction_start": "solutions/starts/hard_1_566329.json",
+    "refinement_target": -1.57,
+    "refinement_target_reached": true
   }
 }
