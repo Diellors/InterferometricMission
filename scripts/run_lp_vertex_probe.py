@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 if (ROOT / '.runtime/cpsat').is_dir():
     sys.path.insert(0, str(ROOT / '.runtime/cpsat'))
-from mission.lp_grid_search import CellFeasibilityLP, plane_tables
+from mission.lp_grid_search import CellFeasibilityLP, catalog_key, plane_tables
 from mission.alns import remove
 from mission.problems import load_problem
 from mission.search_state import FormationState
@@ -36,19 +36,27 @@ def validate_settings(directions, seed, lp_limit):
 
 
 def find_move(problem, source, *, directions=24, seed=6000, allow_sideways=False,
-              lp_limit=50000, epsilon=1e-5, progress=None, excluded_profiles=None):
+              lp_limit=50000, epsilon=1e-5, progress=None, excluded_profiles=None,
+              catalog_cache=None):
     validate_settings(directions, seed, lp_limit)
     best = FormationState(problem, source['x'])
     epoch = min(range(problem.n_meas), key=best.totals.__getitem__)
     model = CellFeasibilityLP(problem, epoch, epsilon)
-    recovered = {}
-    for cell in product(range(problem.grid_size), repeat=3):
-        if model.calls >= lp_limit:
-            break
-        state = model.solve(cell)
-        if state is not None:
-            recovered[cell] = state
-    catalog = list(recovered)
+    key = catalog_key(problem, epoch, epsilon)
+    reused = catalog_cache is not None and key in catalog_cache
+    if reused:
+        catalog = list(catalog_cache[key])
+    else:
+        recovered = {}
+        for cell in product(range(problem.grid_size), repeat=3):
+            if model.calls >= lp_limit:
+                break
+            state = model.solve(cell)
+            if state is not None:
+                recovered[cell] = state
+        catalog = list(recovered)
+        if catalog_cache is not None and model.calls == problem.grid_size**3:
+            catalog_cache[key] = recovered
     rng = random.Random(seed)
     minimum = min(sum(len(c) for c in planes) for planes in best.counts)
     scores = 1
@@ -61,6 +69,7 @@ def find_move(problem, source, *, directions=24, seed=6000, allow_sideways=False
                 'verification_evaluations': 1, 'lp_vertex_search': {
                     'move_type': move_type, 'directions': directions, 'allow_sideways': allow_sideways,
                     'lp_calls': model.calls, 'lp_limit': lp_limit, 'epsilon': epsilon,
+                    'catalog_reused': reused,
                     'epoch': epoch, 'catalog_size': len(catalog), 'detail': detail}}
     if model.calls >= lp_limit:
         return result(best, 'lp_limit')
