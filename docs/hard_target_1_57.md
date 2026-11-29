@@ -78,3 +78,21 @@ This command explores the continuation; it is not a claim that the continuation
 alone reaches the target. The recorded successful path then used ALNS from the
 frozen -1.566329 state.
 
+## Validation and limits
+
+118 tests passed in the isolated publication tree with optional LP dependencies
+enabled. Three new cache tests
+check cross-method reuse, model/epoch/margin separation and rejection of partial
+catalog caching. Three runner tests check early target termination, invalid
+budgets and targets, bounded unsuccessful searches and safe output protection.
+
+One ALNS trial from the old record was stopped without improvement. Another
+completed its budget at -1.556811. An uncached vertex/descent walk was stopped
+after reaching -1.561570. These are not attributed the final winning score.
+The cached walk was stopped after its warm state enabled the successful ALNS
+run. Concurrent experiment timings are not an equal-resource speed benchmark.
+
+The vertex sampling and finite neighborhoods remain heuristic. No global
+optimality or general superiority over other algorithms is claimed. A tighter
+integration check confirms this saved record's score, not nonlinear propagation
+accuracy or equivalence with an external evaluator.
