@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.1649470030979099,
     -0.08434422746251924,
@@ -242,5 +241,18 @@
     -0.4768351604310819,
     1.9863594567038692
   ],
-  "fitness": -1.544913741820345
+  "fitness": -1.544913741820345,
+  "initial_best": -1.5365853658536586,
+  "evaluations": 1344,
+  "verification_evaluations": 6,
+  "problem": "large-observatory-in-halo",
+  "resumed_from": "solutions\\hard.json",
+  "solver_version": "9.15.6755",
+  "search_seconds": 14.706569700007094,
+  "model": "independent-cr3bp-linearized-rk4-v1",
+  "observation_totals": [
+    1.5913146936347413,
+    1.5484830458060679,
+    1.544913741820345
+  ]
 }
