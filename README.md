@@ -207,3 +207,11 @@ për algoritmin, kufijtë dhe komandën e saktë të riprodhimit.
 python -m pip install -r requirements-lp.txt
 python scripts/run_lp_grid_search.py --start solutions/starts/hard_1_522308.json --output results/lp_grid_search/my-run
 ```
+
+## Përmirësimet e 29 nëntorit 2026
+
+Medium arriti **-1.9018441403926234** dhe Hard **-1.5508625817965496**.
+Të dyja vlerat përputhen edhe me tolerancë integrimi 1e-12; të 40 satelitët
+ruhen në secilën matje për të dy rastet. Objektivat Medium -1.90 dhe Hard
+-1.55 janë kaluar.
+
