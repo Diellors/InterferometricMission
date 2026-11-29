@@ -26,3 +26,40 @@ python scripts/run_lp_vertex_probe.py --start solutions/starts/hard_1_549672.jso
 python scripts/verify_solution.py results/nov29-reproduce-hard.json
 ```
 
+## Medium trajectory
+
+| Stage | Fitness | Preserved state |
+| --- | ---: | --- |
+| Previous published SA result | -1.8875669244497324 | solutions/starts/medium_1_887566.json |
+| Changed profile with equal primary fitness | -1.8875669244497324 | solutions/starts/medium_1_887566_sideways.json |
+| LP descent | -1.889946460440214 | solutions/starts/medium_1_889946.json |
+| Final ALNS stage | -1.9018441403926234 | solutions/medium.json |
+
+The sideways move is not an improvement. It changes the formation's grid profile
+without worsening primary fitness, allowing subsequent LP descent to reach a new
+state. The optional --allow-sideways mode labels its result explicitly. The
+Python API also accepts excluded_profiles to prevent revisiting saved profiles.
+
+The winning final ALNS stage used seed 7100, groups of 2–4 satellites, pool size
+16, initial temperature 0.002 and the default final temperature 0.00005. It
+started from the archived -1.889946 state. The planned budget was 100000 scores;
+it stopped after 70374 scores and 1445 complete destroy/repair iterations because
+fitness passed the -1.90 target. Those counts include partial-formation scores,
+not only complete formations; final verification is additional.
+
+```bash
+python scripts/run_alns.py --start solutions/starts/medium_1_889946.json --target -1.9 --evaluations 100000 --pool-size 16 --min-destroy 2 --max-destroy 4 --initial-temperature 0.002 --seed 7100 --output results/nov29-reproduce-medium
+python scripts/verify_solution.py results/nov29-reproduce-medium/result.json
+```
+
+Earlier stages can be repeated with the LP runner and the vertex runner:
+
+```bash
+python scripts/run_lp_vertex_probe.py --start solutions/starts/medium_1_887566.json --allow-sideways --output results/nov29-medium-sideways.json
+python scripts/run_lp_grid_search.py --start solutions/starts/medium_1_887566_sideways.json --improvements 5 --output results/nov29-medium-lp
+```
+
+The archived original resumed_from paths refer to local experiment locations;
+use the tracked state copies in these commands. Warm-start discovery precedes
+the final-stage budgets. These are not equal-total-work comparisons from zero.
+
