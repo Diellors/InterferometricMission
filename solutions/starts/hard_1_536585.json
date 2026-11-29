@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.16350497234291148,
     -0.9429045193627733,
@@ -242,5 +241,18 @@
     -0.4768351604310819,
     1.9863594567038692
   ],
-  "fitness": -1.5365853658536586
+  "fitness": -1.5365853658536586,
+  "initial_best": -1.5223081499107673,
+  "evaluations": 2,
+  "verification_evaluations": 2,
+  "problem": "large-observatory-in-halo",
+  "resumed_from": "C:\\Users\\Diellor\\Documents\\ChatGPT\\InterferometricMission\\solutions\\hard.json",
+  "solver_version": "9.15.6755",
+  "search_seconds": 5.316825699999754,
+  "model": "independent-cr3bp-linearized-rk4-v1",
+  "observation_totals": [
+    1.713860797144557,
+    1.5365853658536586,
+    1.5746579417013682
+  ]
 }
