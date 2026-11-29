@@ -242,5 +242,35 @@
     -0.4768351604310819,
     1.9863594567038692
   ],
-  "fitness": -1.5508625817965496
+  "fitness": -1.5508625817965496,
+  "algorithm": "random-objective-lp-grid-search-v1",
+  "initial_best": -1.5496728138013087,
+  "history": [
+    -1.5496728138013087,
+    -1.5508625817965496
+  ],
+  "seed": 6000,
+  "evaluations": 76,
+  "verification_evaluations": 1,
+  "lp_vertex_search": {
+    "move_type": "improved",
+    "directions": 24,
+    "allow_sideways": false,
+    "lp_calls": 9336,
+    "lp_limit": 50000,
+    "epsilon": 1e-05,
+    "epoch": 1,
+    "catalog_size": 2856,
+    "detail": {
+      "satellite": 9,
+      "cell": [
+        3,
+        16,
+        8
+      ],
+      "direction": 2
+    }
+  },
+  "resumed_from": "results\\refine_nov29\\hard-vertices.json",
+  "search_seconds": 3.2841710000066087
 }
