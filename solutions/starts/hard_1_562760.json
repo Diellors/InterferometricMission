@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.1973099051513309,
     -0.07300589157486574,
@@ -242,5 +241,27 @@
     -0.34236403576964053,
     1.7037942487014028
   ],
-  "fitness": -1.5627602617489589
+  "fitness": -1.5627602617489589,
+  "initial_best": -1.5627602617489589,
+  "history": [
+    -1.5627602617489589
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
+  "evaluations": 71,
+  "verification_evaluations": 1,
+  "lp_grid_search": {
+    "lp_calls": 9296,
+    "max_lp_calls": 50000,
+    "max_improvements": 1,
+    "epsilon": 1e-05,
+    "satellites_tested": 40,
+    "changes": [],
+    "catalog_sizes": {
+      "1": 2856
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "no_improvement_in_catalog"
+  },
+  "problem": "large-observatory-in-halo",
+  "resumed_from": "C:\\Users\\Diellor\\Documents\\ChatGPT\\InterferometricMission\\results\\hard_target157\\alns-lp\\01.json"
 }
