@@ -99,3 +99,35 @@ def find_move(problem, source, *, directions=24, seed=6000, allow_sideways=False
     return result(best, 'no_move')
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--start', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--directions', type=int, default=24)
+    parser.add_argument('--seed', type=int, default=6000)
+    parser.add_argument('--allow-sideways', action='store_true')
+    parser.add_argument('--lp-limit', type=int, default=50000)
+    parser.add_argument('--epsilon', type=float, default=1e-5)
+    args = parser.parse_args(argv)
+    if args.output.exists():
+        parser.error(f'Output already exists: {args.output}')
+    try:
+        source = load_record(args.start)
+        problem = load_problem(verify_record(source)['case'])
+        started = perf_counter()
+        record = find_move(problem, source, directions=args.directions, seed=args.seed,
+                           allow_sideways=args.allow_sideways, lp_limit=args.lp_limit,
+                           epsilon=args.epsilon,
+                           progress=lambda satellite, scores: print(f'satellite={satellite}, scores={scores}', flush=True))
+        record.update(resumed_from=str(args.start), search_seconds=perf_counter()-started)
+        verify_record(record)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        write_json(args.output, record)
+    except (OSError, UnicodeError, ValueError, RuntimeError, ImportError) as error:
+        parser.error(str(error))
+    print(f'{record["lp_vertex_search"]["move_type"]}: {record["fitness"]:.12f}; saved {args.output}', flush=True)
+    return args.output
+
+
+if __name__ == '__main__':
+    main()
