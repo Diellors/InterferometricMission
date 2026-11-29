@@ -63,3 +63,23 @@ The archived original resumed_from paths refer to local experiment locations;
 use the tracked state copies in these commands. Warm-start discovery precedes
 the final-stage budgets. These are not equal-total-work comparisons from zero.
 
+## Other trials and validation
+
+LP variants with a smaller boundary epsilon did not add an improvement. Three
+low-temperature SA attempts starting at the old Medium record did not improve
+it. Five completed SA attempts starting at -1.889946 also retained that score;
+the next attempt was stopped. A vertex-only strict scan and a signed block-swap
+scan did not improve the old Medium record. The plateau-enabled sequence did.
+
+A separate plateau/descent sequence retained -1.889946 and was stopped. A
+continuation from an intermediate ALNS checkpoint with LP reached -1.8982748364
+before a full scan found no further improvement. The final ALNS run above is
+the one that crossed -1.90. These other trials are not attributed the winning
+final score and interrupted work is not counted as a completed search budget.
+
+All 112 tests passed in the isolated publication tree with optional LP dependencies
+enabled. Four new tests
+cover LP vertex recovery, exclusion of visited profiles, truthful budget exits,
+input validation and safe output protection. Tests do not prove global optimality.
+The numerical boundary epsilon remains a search restriction, not a change to
+the evaluator. Random LP directions and a finite witness list remain heuristic.
