@@ -33,3 +33,36 @@ class VertexProbeTests(unittest.TestCase):
         profile = tuple(tuple(cells) for cells in FormationState(problem, second['x']).cells)
         self.assertNotIn(profile, excluded)
 
+    def test_linear_objective_changes_keep_target_cell_and_bounds(self):
+        problem = load_problem('hard')
+        state = sample_state(problem, random.Random(112))
+        cache = FormationState(problem, [state[j] for j in range(6) for _ in range(problem.n_sat)])
+        epoch = 1
+        cell = cache._cell(state, epoch)
+        model = CellFeasibilityLP(problem, epoch)
+        rng = random.Random(113)
+        for _ in range(4):
+            objective = model.solver.Objective()
+            objective.Clear()
+            for variable in model.variables:
+                objective.SetCoefficient(variable, rng.gauss(0., 1.))
+            objective.SetMinimization()
+            moved = model.solve(cell)
+            self.assertIsNotNone(moved)
+            self.assertEqual(cache._cell(moved, epoch), cell)
+            trial = cache.x[:]
+            for j, value in enumerate(moved):
+                trial[j*problem.n_sat] = value
+            problem.decode(trial)
+            candidate = cache.replace(trial)
+            self.assertEqual(candidate.key[0], problem.fitness(trial)[0])
+
+    def test_tiny_budget_does_not_claim_an_improvement(self):
+        problem = load_problem('easy')
+        source = {'problem': 'tiny-observatory-in-dro', 'x': [0.]*30, 'fitness': -3/441}
+        result = find_move(problem, source, lp_limit=1, allow_sideways=True)
+        self.assertEqual(result['x'], source['x'])
+        self.assertEqual(result['lp_vertex_search']['move_type'], 'lp_limit')
+        self.assertEqual(result['lp_vertex_search']['lp_calls'], 1)
+        self.assertTrue(verify_record(result)['valid'])
+
