@@ -40,3 +40,20 @@ class RefinementTargetTests(unittest.TestCase):
                 run_refinement(self.start, output, **kwargs)
             self.assertFalse(output.exists())
 
+    @unittest.skipIf(pywraplp is None, 'Optional OR-Tools LP solver is unavailable')
+    def test_small_budget_retains_best_and_existing_output(self):
+        output = self.root / 'run'
+        with contextlib.redirect_stdout(io.StringIO()):
+            summary = run_refinement(self.start, output, target=-0.1, stages=2,
+                                     directions=1, lp_limit=1)
+        self.assertFalse(summary['target_reached'])
+        self.assertEqual(summary['stages'], 2)
+        self.assertTrue(verify_record(load_record(output / 'best.json'))['valid'])
+        record = (output / 'best.json').read_bytes()
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            main(['--start', str(self.start), '--output', str(output), '--target', '-0.1'])
+        self.assertEqual((output / 'best.json').read_bytes(), record)
+
+
+if __name__ == '__main__':
+    unittest.main()
