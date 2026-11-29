@@ -242,5 +242,19 @@
     -3.7954596353836014,
     1.9076642699707067
   ],
-  "fitness": -1.8875669244497324
+  "fitness": -1.8875669244497324,
+  "initial_best": -1.8875669244497324,
+  "seed": 6000,
+  "satellite": 12,
+  "epoch": 2,
+  "cell": [
+    0,
+    20,
+    9
+  ],
+  "direction": 2,
+  "lp_calls": 10656,
+  "evaluations": 1396,
+  "resumed_from": "solutions/medium.json",
+  "search_seconds": 4.016044499992859
 }
