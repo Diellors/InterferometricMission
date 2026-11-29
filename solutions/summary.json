@@ -11,7 +11,8 @@
       40,
       40
     ],
-    "algorithm": "adaptive-large-neighborhood-search-v1"
+    "algorithm": "adaptive-large-neighborhood-search-v1",
+    "reproduction_start": "solutions/starts/medium_1_889946.json"
   },
   "hard": {
     "target": -1.5,
@@ -25,6 +26,7 @@
       40
     ],
     "algorithm": "random-objective-lp-grid-search-v1",
-    "seed": 6000
+    "seed": 6000,
+    "reproduction_start": "solutions/starts/hard_1_549672.json"
   }
 }
