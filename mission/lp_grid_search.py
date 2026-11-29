@@ -11,6 +11,14 @@ ALGORITHM = 'lp-guided-grid-best-response-v1'
 PLANES = [(0, 1), (0, 2), (1, 2)]
 
 
+def catalog_key(problem, epoch, epsilon):
+    """Separate cached geometry by the complete model, bounds and grid."""
+    lower, upper = problem.get_bounds()
+    matrices = tuple(tuple(tuple(row) for row in matrix) for matrix in problem.stms)
+    return (matrices, tuple(lower), tuple(upper), problem.grid_size,
+            problem.inflation_factor, epoch, epsilon)
+
+
 class CellFeasibilityLP:
     """Find a feasible continuous state in one specified observation cell.
 
