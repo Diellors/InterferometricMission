@@ -37,3 +37,13 @@ class CatalogCacheTests(unittest.TestCase):
         find_move(problem, source, lp_limit=1, catalog_cache=cache)
         self.assertEqual(cache, {})
 
+    def test_keys_separate_model_epochs_and_boundary_margins(self):
+        easy, hard = load_problem('easy'), load_problem('hard')
+        key = catalog_key(easy, 0, 1e-5)
+        self.assertNotEqual(key, catalog_key(easy, 1, 1e-5))
+        self.assertNotEqual(key, catalog_key(easy, 0, 1e-6))
+        self.assertNotEqual(key, catalog_key(hard, 0, 1e-5))
+
+
+if __name__ == '__main__':
+    unittest.main()
