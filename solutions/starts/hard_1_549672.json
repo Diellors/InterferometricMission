@@ -243,7 +243,12 @@
     1.9863594567038692
   ],
   "fitness": -1.5496728138013087,
+  "algorithm": "random-objective-lp-grid-prototype",
   "initial_best": -1.5484830458060679,
+  "history": [
+    -1.5484830458060679,
+    -1.5496728138013087
+  ],
   "seed": 6000,
   "satellite": 13,
   "epoch": 1,
