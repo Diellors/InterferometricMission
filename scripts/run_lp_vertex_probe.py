@@ -41,12 +41,14 @@ def find_move(problem, source, *, directions=24, seed=6000, allow_sideways=False
     best = FormationState(problem, source['x'])
     epoch = min(range(problem.n_meas), key=best.totals.__getitem__)
     model = CellFeasibilityLP(problem, epoch, epsilon)
-    catalog = []
+    recovered = {}
     for cell in product(range(problem.grid_size), repeat=3):
         if model.calls >= lp_limit:
             break
-        if model.solve(cell) is not None:
-            catalog.append(cell)
+        state = model.solve(cell)
+        if state is not None:
+            recovered[cell] = state
+    catalog = list(recovered)
     rng = random.Random(seed)
     minimum = min(sum(len(c) for c in planes) for planes in best.counts)
     scores = 1
