@@ -15,8 +15,8 @@
   },
   "hard": {
     "target": -1.5,
-    "fitness": -1.5365853658536586,
-    "strict_fitness": -1.5365853658536586,
+    "fitness": -1.5508625817965496,
+    "strict_fitness": -1.5508625817965496,
     "verified": true,
     "file": "solutions/hard.json",
     "remaining": [
@@ -24,6 +24,7 @@
       40,
       40
     ],
-    "algorithm": "lp-guided-grid-best-response-v1"
+    "algorithm": "random-objective-lp-grid-search-v1",
+    "seed": 6000
   }
 }
