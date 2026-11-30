@@ -58,8 +58,8 @@ class CellFeasibilityLP:
             for variable, value in zip(self.variables, row):
                 constraint.SetCoefficient(variable, value)
             return constraint
-        for row in transformed:
-            row_constraint(row, -1+epsilon, 1-epsilon)
+        self.domain_constraints = [row_constraint(row, -1+epsilon, 1-epsilon) for row in transformed]
+        self.protected_cells = {}
         for row in transformed[3*epoch:3*epoch+3]:
             self.targets.append(row_constraint(row, -1., 1.))
         for index, row in enumerate(transformed[:3*problem.n_meas]):
@@ -75,6 +75,24 @@ class CellFeasibilityLP:
         self.solver.Objective().SetMinimization()
         self.calls, self.rejected_recoveries = 0, 0
         self.statuses = Counter()
+
+    def protect_cells(self, cells_by_epoch):
+        """Hold selected other-epoch cells; an empty mapping clears protection."""
+        for epoch, cell in cells_by_epoch.items():
+            if type(epoch) is not int or not 0 <= epoch < self.problem.n_meas or epoch == self.epoch:
+                raise ValueError('Protect only valid non-target observation epochs')
+            if len(cell) != 3 or any(type(c) is not int or not 0 <= c < self.problem.grid_size for c in cell):
+                raise ValueError('Protected cells must contain three grid indices')
+        size, center = self.problem.grid_size, self.problem.grid_size//2
+        for epoch in range(self.problem.n_meas):
+            for axis in range(3):
+                lo, hi = -1+self.epsilon, 1-self.epsilon
+                if epoch in cells_by_epoch:
+                    index = cells_by_epoch[epoch][axis]
+                    lo = lo if index == 0 else 2*(index-center)/size+self.epsilon
+                    hi = min(hi, 2*(index+1-center)/size-self.epsilon)
+                self.domain_constraints[3*epoch+axis].SetBounds(lo, hi)
+        self.protected_cells = {e: tuple(cell) for e, cell in cells_by_epoch.items()}
 
     def solve(self, cell, reference=None):
         if len(cell) != 3 or any(type(c) is not int or not 0 <= c < self.problem.grid_size for c in cell):
