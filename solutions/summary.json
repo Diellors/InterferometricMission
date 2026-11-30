@@ -4,15 +4,17 @@
     "fitness": -1.922070196311719,
     "strict_fitness": -1.922070196311719,
     "verified": true,
-    "seed": 7100,
     "file": "solutions/medium.json",
     "remaining": [
       40,
       40,
       40
     ],
-    "algorithm": "adaptive-large-neighborhood-search-v1",
-    "reproduction_start": "solutions/starts/medium_1_889946.json"
+    "algorithm": "protected-cell-leximin-lp-v1",
+    "reproduction_start": "solutions/starts/medium_1_913741_protected.json",
+    "refinement_target": -1.92,
+    "refinement_target_reached": true,
+    "seed": 9100
   },
   "hard": {
     "target": -1.5,
@@ -25,10 +27,9 @@
       40,
       40
     ],
-    "algorithm": "adaptive-large-neighborhood-search-v1",
-    "seed": 8300,
-    "reproduction_start": "solutions/starts/hard_1_566329.json",
-    "refinement_target": -1.57,
+    "algorithm": "lp-guided-grid-best-response-v1",
+    "reproduction_start": "solutions/starts/hard_1_578227_protected.json",
+    "refinement_target": -1.58,
     "refinement_target_reached": true
   }
 }
