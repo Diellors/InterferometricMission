@@ -1,8 +1,8 @@
 {
   "medium": {
     "target": -1.71,
-    "fitness": -1.9018441403926234,
-    "strict_fitness": -1.9018441403926234,
+    "fitness": -1.922070196311719,
+    "strict_fitness": -1.922070196311719,
     "verified": true,
     "seed": 7100,
     "file": "solutions/medium.json",
@@ -16,8 +16,8 @@
   },
   "hard": {
     "target": -1.5,
-    "fitness": -1.5710886377156454,
-    "strict_fitness": -1.5710886377156454,
+    "fitness": -1.5841760856632958,
+    "strict_fitness": -1.5841760856632958,
     "verified": true,
     "file": "solutions/hard.json",
     "remaining": [
