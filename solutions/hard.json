@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.8571328571428571,
     0.09522809523809506,
@@ -242,5 +241,49 @@
     0.9225006354557588,
     1.5657517622932238
   ],
-  "fitness": -1.5841760856632958
+  "fitness": -1.5841760856632958,
+  "initial_best": -1.578227245687091,
+  "history": [
+    -1.578227245687091,
+    -1.5841760856632958
+  ],
+  "algorithm": "lp-guided-grid-best-response-v1",
+  "evaluations": 31,
+  "verification_evaluations": 2,
+  "lp_grid_search": {
+    "lp_calls": 9276,
+    "max_lp_calls": 75000,
+    "max_improvements": 10,
+    "epsilon": 1e-05,
+    "catalog_reuses": 0,
+    "satellites_tested": 44,
+    "changes": [
+      {
+        "satellite": 3,
+        "epoch": 1,
+        "cell": [
+          15,
+          0,
+          10
+        ],
+        "fitness": -1.5841760856632958,
+        "lp_calls": 9262
+      }
+    ],
+    "catalog_sizes": {
+      "1": 2856
+    },
+    "rejected_recoveries": 0,
+    "stop_reason": "no_improvement_in_catalog"
+  },
+  "problem": "large-observatory-in-halo",
+  "resumed_from": "solutions/starts/hard_1_578227_protected.json",
+  "solver_version": "9.15.6755",
+  "search_seconds": 12.102228199999445,
+  "model": "independent-cr3bp-linearized-rk4-v1",
+  "observation_totals": [
+    1.6044021415823915,
+    1.5841760856632958,
+    1.5865556216537775
+  ]
 }
