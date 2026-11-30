@@ -125,6 +125,11 @@ class CellFeasibilityLP:
         if recovered_cell != tuple(cell):
             self.rejected_recoveries += 1
             return None
+        for epoch, expected in self.protected_cells.items():
+            actual = tuple(int(v*size/2+center) for v in projected[3*epoch:3*epoch+3])
+            if actual != expected:
+                self.rejected_recoveries += 1
+                return None
         return state
 
 
