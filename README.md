@@ -229,3 +229,8 @@ të 40 satelitët ruhen në secilën matje. Medium mbetet -1.9018441403926234.
 Kërkimi kombinoi ALNS, LP me lëvizje anësore dhe katalogë të ripërdorshëm,
 pastaj një fazë përfundimtare ALNS me seed 8300. Shiko
 `docs/hard_target_1_57.md` për hapat dhe komandën e riprodhimit.
+
+
+Raundi i fundit arriti Hard **-1.5841760856632958** dhe Medium **-1.922070196311719**,
+me 40 satelitë në secilën matje dhe verifikim RK4 me tolerancë 1e-12.
+Metoda dhe komandat e riprodhimit janë te [rafinimi LP](docs/protected_lp_refinement.md).
