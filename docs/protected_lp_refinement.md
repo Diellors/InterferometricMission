@@ -39,3 +39,19 @@ algoritmi ekzistues i kërkimit LP përmirësoi minimumin nga
 hapi është arkivuar; komandat më poshtë riprodhojnë fazat përfundimtare,
 jo të gjithë eksperimentet eksploruese paraprake.
 
+## Riprodhimi
+
+Instalo varësitë opsionale me `python -m pip install -r requirements-lp.txt`.
+Dosjet e daljes duhet të jenë të reja.
+
+```powershell
+python scripts/run_lp_grid_search.py --start solutions/starts/hard_1_578227_protected.json --improvements 10 --lp-limit 75000 --output results/hard158-reproduce
+python scripts/run_protected_lp.py --start solutions/starts/medium_1_913741_protected.json --output results/medium192-reproduce --target -1.92 --moves 80 --lp-limit 500000 --protection weakest --directions 16 --seed 9100
+python scripts/verify_solution.py solutions/hard.json
+python scripts/verify_solution.py solutions/medium.json
+python -m unittest discover -s tests -q
+```
+
+Vektorët e mëparshëm janë ruajtur në `solutions/starts/hard_1_571088.json`
+dhe `solutions/starts/medium_1_901844.json`. Metadatat dhe hapat e fazës
+përfundimtare ruhen brenda skedarëve përkatës në `solutions`.
