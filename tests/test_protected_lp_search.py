@@ -74,6 +74,22 @@ class ProtectedSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             search(problem,cropped)
 
+    def test_cli_preserves_existing_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            start = root/'start.json'
+            start.write_text(json.dumps({'problem':'tiny-observatory-in-dro','x':[0.]*30,
+                                         'fitness':-3/441}),encoding='utf-8')
+            output = root/'run'
+            args = ['--start',str(start),'--output',str(output),'--target','0']
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(args)
+            result = output/'result.json'
+            self.assertTrue(verify_record(load_record(result))['valid'])
+            original = result.read_bytes()
+            with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+                main(args)
+            self.assertEqual(result.read_bytes(),original)
 
 
 if __name__ == '__main__':
