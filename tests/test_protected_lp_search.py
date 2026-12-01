@@ -5,6 +5,7 @@ from pathlib import Path
 import random
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from mission.lp_grid_search import CellFeasibilityLP
 from mission.protected_lp_search import search
@@ -66,13 +67,29 @@ class ProtectedSearchTests(unittest.TestCase):
         result = search(problem,[0.]*30,max_lp_calls=1)
         self.assertEqual(result['x'],[0.]*30)
         self.assertEqual(result['protected_lp']['stop_reason'],'lp_limit')
-        for kwargs in [{'protection':'none'},{'max_moves':0},{'directions':-1},{'seed':True},{'epsilon':0.}]:
+        for kwargs in [{'protection':'invalid'},{'max_moves':0},{'directions':-1},{'seed':True},{'epsilon':0.},
+                       {'shuffle_satellites':1},{'skip_infeasible':'yes'}]:
             with self.assertRaises(ValueError):
                 search(problem,[0.]*30,**kwargs)
         cropped = [0.]*30
         cropped[0] = 1.
         with self.assertRaises(ValueError):
             search(problem,cropped)
+
+    def test_unprotected_shuffled_search_is_reproducible_and_leximin(self):
+        problem = load_problem('easy')
+        options = dict(max_moves=3,max_lp_calls=5000,protection='none',directions=3,
+                       seed=155,shuffle_satellites=True,skip_infeasible=True)
+        first = search(problem,[0.]*30,**options)
+        second = search(problem,[0.]*30,**options)
+        self.assertEqual(first,second)
+        previous = (3,3,3)
+        self.assertTrue(first['protected_lp']['changes'])
+        for change in first['protected_lp']['changes']:
+            order = tuple(sorted(change['counts']))
+            self.assertGreater(order,previous)
+            previous = order
+        self.assertEqual(first['fitness'],problem.fitness(first['x'])[0])
 
     def test_cli_preserves_existing_result(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -90,6 +107,7 @@ class ProtectedSearchTests(unittest.TestCase):
             with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
                 main(args)
             self.assertEqual(result.read_bytes(),original)
+
 
 
 if __name__ == '__main__':
