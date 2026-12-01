@@ -108,6 +108,19 @@ class ProtectedSearchTests(unittest.TestCase):
                 main(args)
             self.assertEqual(result.read_bytes(),original)
 
+    def test_candidate_tables_only_rebuild_accepted_formations(self):
+        problem = load_problem('easy')
+        calls = []
+        original = FormationState.replace
+        def counted(state,x):
+            calls.append(1)
+            return original(state,x)
+        with patch.object(FormationState,'replace',counted):
+            result = search(problem,[0.]*30,max_moves=3,max_lp_calls=5000,
+                            protection='none',directions=8,seed=156)
+        self.assertEqual(len(calls),len(result['protected_lp']['changes']))
+        self.assertGreater(result['evaluations'],len(calls))
+        self.assertEqual(result['fitness'],problem.fitness(result['x'])[0])
 
 
 if __name__ == '__main__':
