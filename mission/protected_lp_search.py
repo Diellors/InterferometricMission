@@ -15,13 +15,16 @@ def support_counts(state):
 
 
 def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000,
-           protection='all', directions=0, seed=9100, epsilon=1e-5, progress=None):
+           protection='all', directions=0, seed=9100, epsilon=1e-5, progress=None,
+           shuffle_satellites=False, skip_infeasible=False):
     for name, value, minimum in [('max_moves', max_moves, 1), ('max_lp_calls', max_lp_calls, 1),
                                  ('directions', directions, 0)]:
         if type(value) is not int or value < minimum:
             raise ValueError(f'{name} must be an integer >= {minimum}')
-    if protection not in ['all', 'weakest']:
-        raise ValueError('protection must be all or weakest')
+    if protection not in ['all', 'weakest', 'none']:
+        raise ValueError('protection must be all, weakest or none')
+    if type(shuffle_satellites) is not bool or type(skip_infeasible) is not bool:
+        raise ValueError('Search switches must be boolean')
     if type(seed) is not int:
         raise ValueError('seed must be an integer')
     if not math.isfinite(epsilon) or not 0 < epsilon < 1/(4*problem.grid_size):
@@ -62,8 +65,11 @@ def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000
                 model = models[epoch]
                 other_epochs = [e for e in range(problem.n_meas) if e != epoch]
                 protected = set(other_epochs if protection == 'all' else
-                                [min(other_epochs, key=counts.__getitem__)])
-                for satellite in range(problem.n_sat):
+                                ([min(other_epochs, key=counts.__getitem__)] if protection == 'weakest' else []))
+                satellites = list(range(problem.n_sat))
+                if shuffle_satellites:
+                    rng.shuffle(satellites)
+                for satellite in satellites:
                     model.protect_cells({e: current.cells[e][satellite] for e in protected})
                     tables = plane_tables(remove(current, [satellite]), epoch)
                     ranked = sorted(((tables[0][x,y]+tables[1][x,z]+tables[2][y,z], (x,y,z))
@@ -83,11 +89,16 @@ def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000
                                 for variable in model.variables:
                                     objective.SetCoefficient(variable, rng.gauss(0., 1.))
                             objective.SetMinimization()
+                            failures = model.statuses[model.solver.INFEASIBLE]
                             state = query(model, cell, current.states[satellite])
+                            # Changing an objective cannot make an infeasible domain feasible.
+                            # Numerical recovery failures still permit another direction.
+                            if skip_infeasible and model.statuses[model.solver.INFEASIBLE] > failures:
+                                break
                             if state is None:
                                 continue
                             trial = current.x[:]
-                            for j, value in enumerate(state):
+                            for j,value in enumerate(state):
                                 trial[j*problem.n_sat+satellite] = value
                             candidate = current.replace(trial)
                             evaluations += 1
@@ -129,5 +140,6 @@ def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000
             'history': history, 'algorithm': ALGORITHM, 'seed': seed, 'evaluations': evaluations,
             'verification_evaluations': 1, 'protected_lp': {'protection': protection,
                 'directions': directions, 'epsilon': epsilon, 'target': target, 'max_moves': max_moves,
+                'shuffle_satellites': shuffle_satellites, 'skip_infeasible': skip_infeasible,
                 'max_lp_calls': max_lp_calls, 'lp_calls': calls, 'changes': changes,
                 'catalog_sizes': {str(e): len(c) for e,c in catalogs.items()}, 'stop_reason': reason}}
