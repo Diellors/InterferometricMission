@@ -71,13 +71,15 @@ def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000
                     rng.shuffle(satellites)
                 for satellite in satellites:
                     model.protect_cells({e: current.cells[e][satellite] for e in protected})
-                    tables = plane_tables(remove(current, [satellite]), epoch)
+                    partial = remove(current, [satellite])
+                    tables = plane_tables(partial, epoch)
+                    epoch_tables = {epoch: tables}
                     ranked = sorted(((tables[0][x,y]+tables[1][x,z]+tables[2][y,z], (x,y,z))
                                      for x,y,z in catalogs[epoch]), reverse=True)
                     for count, cell in ranked:
                         if count <= counts[epoch]:
                             break
-                        selected, selected_order = None, tuple(sorted(counts))
+                        selected, selected_counts, selected_order = None, None, tuple(sorted(counts))
                         for direction in range(directions+1):
                             if calls >= max_lp_calls:
                                 break
@@ -97,21 +99,30 @@ def search(problem, incumbent, *, target=None, max_moves=30, max_lp_calls=250000
                                 break
                             if state is None:
                                 continue
-                            trial = current.x[:]
-                            for j,value in enumerate(state):
-                                trial[j*problem.n_sat+satellite] = value
-                            candidate = current.replace(trial)
                             evaluations += 1
-                            if any(candidate.cells[e][satellite] != current.cells[e][satellite] for e in protected):
+                            cells = [current._cell(state,e) for e in range(problem.n_meas)]
+                            if any(cell is None for cell in cells):
                                 continue
-                            actual = support_counts(candidate)
+                            if any(cells[e] != current.cells[e][satellite] for e in protected):
+                                continue
+                            actual = []
+                            for e,(x,y,z) in enumerate(cells):
+                                if e not in epoch_tables:
+                                    epoch_tables[e] = plane_tables(partial,e)
+                                t = epoch_tables[e]
+                                actual.append(t[0][x,y]+t[1][x,z]+t[2][y,z])
                             if actual[epoch] != count:
                                 raise RuntimeError('Protected LP score table disagrees with the formation')
                             order = tuple(sorted(actual))
                             if actual[epoch] > counts[epoch] and order > selected_order:
-                                selected, selected_order = candidate, order
+                                selected, selected_counts, selected_order = state, tuple(actual), order
                         if selected is not None:
-                            current = selected
+                            trial = current.x[:]
+                            for j,value in enumerate(selected):
+                                trial[j*problem.n_sat+satellite] = value
+                            current = current.replace(trial)
+                            if support_counts(current) != selected_counts:
+                                raise RuntimeError('Insertion tables disagree with accepted full counts')
                             history.append(current.key[0])
                             changes.append({'epoch': epoch, 'satellite': satellite, 'cell': list(cell),
                                             'counts': list(support_counts(current)), 'fitness': current.key[0]})
