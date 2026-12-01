@@ -242,5 +242,10 @@
     -1.3695443991488554,
     1.5657517622932238
   ],
-  "fitness": -1.5984533016061868
+  "fitness": -1.5984533016061868,
+  "algorithm": "experimental-protected-checkpoint",
+  "stage": 4,
+  "mode": "none",
+  "seed": 11004,
+  "lp_calls": 9363
 }
