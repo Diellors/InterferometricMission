@@ -239,3 +239,8 @@ Metoda dhe komandat e riprodhimit janë te [rafinimi LP](docs/protected_lp_refin
 Raundi pasues arriti Hard **-1.5996430696014277**. Pragu -1.60 nuk u arrit;
 kërkimi u ndal me kërkesën e përdoruesit. Medium mbetet **-1.922070196311719**.
 Shiko [rafinimin e Hard](docs/hard_refinement_1_599643.md) për verifikimin dhe riprodhimin.
+
+
+Medium arriti **-1.9303985722784058**, duke kaluar pragun -1.93.
+Hard mbetet **-1.5996430696014277**. Shiko [rafinimin e Medium](docs/medium_target_1_93.md)
+për metodën, verifikimin dhe komandën e riprodhimit.
