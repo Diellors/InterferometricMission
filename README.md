@@ -234,3 +234,8 @@ pastaj një fazë përfundimtare ALNS me seed 8300. Shiko
 Raundi i fundit arriti Hard **-1.5841760856632958** dhe Medium **-1.922070196311719**,
 me 40 satelitë në secilën matje dhe verifikim RK4 me tolerancë 1e-12.
 Metoda dhe komandat e riprodhimit janë te [rafinimi LP](docs/protected_lp_refinement.md).
+
+
+Raundi pasues arriti Hard **-1.5996430696014277**. Pragu -1.60 nuk u arrit;
+kërkimi u ndal me kërkesën e përdoruesit. Medium mbetet **-1.922070196311719**.
+Shiko [rafinimin e Hard](docs/hard_refinement_1_599643.md) për verifikimin dhe riprodhimin.
