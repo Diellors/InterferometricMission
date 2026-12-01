@@ -39,3 +39,18 @@ Eksperimentet shtesë me ALNS, lëvizje anësore dhe rreth 9.88 milionë
 kombinime çiftesh nuk kaluan këtë vlerë. Eksperimenti me tri ndërrime
 u ndërpre me kërkesën e përdoruesit; nuk pretendohet kërkim i përfunduar.
 
+## Riprodhimi i fazës përfundimtare
+
+Instalo varësitë opsionale me `python -m pip install -r requirements-lp.txt`.
+Dosja e daljes duhet të jetë e re. Vektori fillestar i arkivuar është
+gjendja e saktë para fazës përfundimtare; kjo komandë nuk përsërit të
+gjithë eksperimentet paraprake.
+
+```powershell
+python scripts/run_protected_lp.py --start solutions/starts/hard_1_598453.json --output results/hard1599643-reproduce --target -1.60 --moves 60 --lp-limit 200000 --protection weakest --directions 8 --seed 12200
+python scripts/verify_solution.py solutions/hard.json
+python -m unittest discover -s tests -q
+```
+
+Vektori i mëparshëm ruhet në `solutions/starts/hard_1_584176.json`.
+Gjurmët e fazës përfundimtare ruhen në `solutions/hard.json`.
