@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-dro",
   "x": [
     -0.8491307922784362,
     -0.9073288277330656,
@@ -242,5 +241,149 @@
     -3.5210193921741983,
     0.43414719304271887
   ],
-  "fitness": -1.922070196311719
+  "fitness": -1.922070196311719,
+  "initial_best": -1.9137418203450327,
+  "history": [
+    -1.9137418203450327,
+    -1.9137418203450327,
+    -1.9173111243307555,
+    -1.9185008923259965,
+    -1.9185008923259965,
+    -1.9185008923259965,
+    -1.9196906603212374,
+    -1.922070196311719
+  ],
+  "algorithm": "protected-cell-leximin-lp-v1",
+  "seed": 9100,
+  "evaluations": 817,
+  "verification_evaluations": 1,
+  "protected_lp": {
+    "protection": "weakest",
+    "directions": 16,
+    "epsilon": 1e-05,
+    "target": -1.92,
+    "max_moves": 80,
+    "max_lp_calls": 500000,
+    "lp_calls": 65935,
+    "changes": [
+      {
+        "epoch": 1,
+        "satellite": 27,
+        "cell": [
+          4,
+          20,
+          6
+        ],
+        "counts": [
+          3253,
+          3255,
+          3217
+        ],
+        "fitness": -1.9137418203450327
+      },
+      {
+        "epoch": 2,
+        "satellite": 20,
+        "cell": [
+          17,
+          9,
+          20
+        ],
+        "counts": [
+          3253,
+          3231,
+          3223
+        ],
+        "fitness": -1.9173111243307555
+      },
+      {
+        "epoch": 2,
+        "satellite": 19,
+        "cell": [
+          19,
+          16,
+          0
+        ],
+        "counts": [
+          3245,
+          3231,
+          3225
+        ],
+        "fitness": -1.9185008923259965
+      },
+      {
+        "epoch": 1,
+        "satellite": 3,
+        "cell": [
+          0,
+          8,
+          3
+        ],
+        "counts": [
+          3243,
+          3241,
+          3225
+        ],
+        "fitness": -1.9185008923259965
+      },
+      {
+        "epoch": 1,
+        "satellite": 8,
+        "cell": [
+          3,
+          2,
+          1
+        ],
+        "counts": [
+          3243,
+          3249,
+          3225
+        ],
+        "fitness": -1.9185008923259965
+      },
+      {
+        "epoch": 2,
+        "satellite": 14,
+        "cell": [
+          7,
+          7,
+          0
+        ],
+        "counts": [
+          3243,
+          3247,
+          3227
+        ],
+        "fitness": -1.9196906603212374
+      },
+      {
+        "epoch": 2,
+        "satellite": 11,
+        "cell": [
+          2,
+          17,
+          12
+        ],
+        "counts": [
+          3243,
+          3247,
+          3231
+        ],
+        "fitness": -1.922070196311719
+      }
+    ],
+    "catalog_sizes": {
+      "2": 8820,
+      "1": 9261
+    },
+    "stop_reason": "target_reached"
+  },
+  "problem": "large-observatory-in-dro",
+  "resumed_from": "solutions/starts/medium_1_913741_protected.json",
+  "search_seconds": 65.68705360000058,
+  "observation_totals": [
+    1.9292088042831648,
+    1.9315883402736467,
+    1.922070196311719
+  ]
 }
