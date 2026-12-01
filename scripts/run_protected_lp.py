@@ -21,7 +21,8 @@ def main(argv=None):
     parser.add_argument('--target', type=float)
     parser.add_argument('--moves', type=int, default=30)
     parser.add_argument('--lp-limit', type=int, default=250000)
-    parser.add_argument('--protection', choices=['all','weakest'], default='all')
+    parser.add_argument('--protection', choices=['all','weakest','none'], default='all')
+    parser.add_argument('--shuffle-satellites', action='store_true')
     parser.add_argument('--directions', type=int, default=0)
     parser.add_argument('--seed', type=int, default=9100)
     parser.add_argument('--epsilon', type=float, default=1e-5)
@@ -43,7 +44,8 @@ def main(argv=None):
         started = perf_counter()
         result = search(problem, source['x'], target=args.target, max_moves=args.moves,
                         max_lp_calls=args.lp_limit, protection=args.protection, directions=args.directions,
-                        seed=args.seed, epsilon=args.epsilon, progress=progress)
+                        seed=args.seed, epsilon=args.epsilon, progress=progress,
+                        shuffle_satellites=args.shuffle_satellites)
         result.update(problem=source['problem'], resumed_from=str(args.start),
                       search_seconds=perf_counter()-started,
                       observation_totals=[o['total'] for o in problem.observations(result['x'])])
