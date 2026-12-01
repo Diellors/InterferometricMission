@@ -115,7 +115,7 @@ Tabela tregon rekordet aktuale:
 
 | Rasti | Fitness i verifikuar |
 | --- | ---: |
-| Medium | -1.922070196311719 |
+| Medium | -1.9303985722784058 |
 | Hard | -1.5996430696014277 |
 
 Vektorët janë në `solutions/medium.json` dhe `solutions/hard.json`.
