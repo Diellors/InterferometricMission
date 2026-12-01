@@ -23,3 +23,17 @@ Rivlerësimi me tolerancë integrimi **1e-12** dha saktësisht të njëjtin
 fitness. Të **40 satelitët** ruhen në secilën nga tri matjet. Ky është
 rezultat i gjetur numerikisht, pa pretendim për optimumin global.
 
+## Riprodhimi
+
+Instalo varësitë opsionale me `python -m pip install -r requirements-lp.txt`.
+Gjendja fillestare e saktë ruhet në
+`solutions/starts/medium_1_922070.json`; dosja e daljes duhet të jetë e re.
+
+```powershell
+python scripts/run_protected_lp.py --start solutions/starts/medium_1_922070.json --output results/medium193-reproduce --target -1.93 --moves 60 --lp-limit 250000 --protection weakest --directions 16 --seed 14000 --shuffle-satellites --skip-infeasible
+python scripts/verify_solution.py solutions/medium.json
+python -m unittest discover -s tests -q
+```
+
+Vektori final dhe gjurmët e lëvizjeve ruhen në `solutions/medium.json`.
+Përmbledhja e verifikuar përditësohet në `solutions/summary.json`.
