@@ -11,8 +11,8 @@
       40
     ],
     "algorithm": "protected-cell-leximin-lp-v1",
-    "reproduction_start": "solutions/starts/medium_1_913741_protected.json",
-    "refinement_target": -1.92,
+    "reproduction_start": "solutions/starts/medium_1_922070.json",
+    "refinement_target": -1.93,
     "refinement_target_reached": true,
     "seed": 14000
   },
