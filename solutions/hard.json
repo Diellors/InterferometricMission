@@ -1,5 +1,4 @@
 {
-  "problem": "large-observatory-in-halo",
   "x": [
     -0.8173855715956907,
     -0.2956259077353749,
@@ -242,5 +241,97 @@
     -1.369498255842326,
     0.9535311565808395
   ],
-  "fitness": -1.6032123735871506
+  "fitness": -1.6032123735871506,
+  "initial_best": -1.5996430696014277,
+  "history": [
+    -1.5996430696014277,
+    -1.6032123735871506
+  ],
+  "algorithm": "lp-witness-vectorized-pair-search-v1",
+  "pair_search": {
+    "pairs_tested": 405,
+    "combinations": 5121933,
+    "changes": [
+      {
+        "satellites": [
+          12,
+          15
+        ],
+        "choices": [
+          1,
+          5
+        ],
+        "counts": [
+          2725,
+          2695,
+          2735
+        ],
+        "fitness": -1.6032123735871506
+      }
+    ],
+    "pool_sizes": [
+      114,
+      117,
+      110,
+      117,
+      94,
+      109,
+      110,
+      114,
+      113,
+      116,
+      117,
+      117,
+      113,
+      101,
+      108,
+      113,
+      106,
+      115,
+      111,
+      114,
+      100,
+      116,
+      118,
+      116,
+      111,
+      113,
+      124,
+      114,
+      107,
+      102,
+      122,
+      119,
+      115,
+      114,
+      108,
+      116,
+      122,
+      117,
+      113,
+      107
+    ],
+    "target": -1.6,
+    "max_pairs": null,
+    "stop_reason": "target_reached"
+  },
+  "problem": "large-observatory-in-halo",
+  "seed": 8800,
+  "resumed_from": "solutions/starts/hard_1_599643_headroom.json",
+  "pool_generation": {
+    "seed": 8800,
+    "epoch": 1,
+    "top_cells": 12,
+    "sampled_cells": 12,
+    "candidate_span": 150,
+    "directions": 4,
+    "lp_calls": 14061,
+    "catalog_size": 2856
+  },
+  "search_seconds": 59.865892200003145,
+  "observation_totals": [
+    1.6210588935157644,
+    1.6032123735871506,
+    1.627007733491969
+  ]
 }
