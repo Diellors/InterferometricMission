@@ -70,6 +70,24 @@ class PairSearchTests(unittest.TestCase):
         self.assertEqual(result['pair_search']['combinations'],0)
         self.assertEqual(result['pair_search']['stop_reason'],'target_reached')
 
+    def test_hard_winning_pair_regression(self):
+        root = Path(__file__).resolve().parents[1]
+        fixture = json.loads((root/'tests/fixtures/hard_pair_160.json').read_text())
+        record = json.loads((root/fixture['start']).read_text())
+        problem = load_problem('hard')
+        current = FormationState(problem,record['x'])
+        pools = [[state[:]] for state in current.states]
+        for i,state in zip(fixture['satellites'],fixture['states']):
+            pools[i].append(state)
+        oracle = PairCoverage(problem,record['x'],pools)
+        left,right = fixture['satellites']
+        trial = oracle.chromosome(left,right,1,1)
+        native = FormationState(problem,trial)
+        self.assertEqual(list(oracle.totals(left,right)[:,1,1]),
+                         [sum(len(c) for c in e) for e in native.counts])
+        self.assertEqual(problem.fitness(trial)[0],fixture['fitness'])
+        self.assertLess(fixture['fitness'],-1.60)
+        self.assertTrue(all(all(p is not None for p in e) for e in native.cells))
 
     def test_small_lp_pool_generation_is_reproducible(self):
         try:
