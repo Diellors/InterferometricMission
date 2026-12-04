@@ -28,9 +28,9 @@
       40
     ],
     "algorithm": "lp-witness-vectorized-pair-search-v1",
-    "reproduction_start": "solutions/starts/hard_1_598453.json",
+    "reproduction_start": "solutions/starts/hard_1_599643_headroom.json",
     "refinement_target": -1.6,
-    "refinement_target_reached": false,
+    "refinement_target_reached": true,
     "seed": 8800
   }
 }
