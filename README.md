@@ -244,3 +244,8 @@ Shiko [rafinimin e Hard](docs/hard_refinement_1_599643.md) për verifikimin dhe 
 Medium arriti **-1.9303985722784058**, duke kaluar pragun -1.93.
 Hard mbetet **-1.5996430696014277**. Shiko [rafinimin e Medium](docs/medium_target_1_93.md)
 për metodën, verifikimin dhe komandën e riprodhimit.
+
+
+Hard tani arriti **-1.6032123735871506**, duke kaluar pragun -1.60 me
+ndryshimin e dy satelitëve njëkohësisht. Medium mbetet **-1.9303985722784058**.
+Shiko [kërkimin me çifte](docs/hard_pair_target_1_60.md) për metodën dhe riprodhimin.
