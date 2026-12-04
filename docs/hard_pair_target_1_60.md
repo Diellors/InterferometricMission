@@ -43,3 +43,25 @@ operacione fjalësh, ku M është numri i planeve në të gjitha matjet.
 Vektorizimi përpunon një çift në një kohë. Ka edhe koston e gjenerimit
 LP dhe përgatitjes së maskave; nuk trajtohet si kosto konstante.
 
+## Riprodhimi
+
+Nuk nevojitet GPU. Instalo varësitë opsionale me
+`python -m pip install -r requirements-pair.txt`. Dosja e daljes duhet
+të jetë e re.
+
+```powershell
+python scripts/run_lp_pair_search.py --start solutions/starts/hard_1_599643_headroom.json --output results/hard160-pair-reproduce --target -1.60 --seed 8800
+python scripts/verify_solution.py solutions/hard.json
+python -m unittest discover -s tests -q
+```
+
+Gjendja e mëparshme e publikuar ruhet në
+`solutions/starts/hard_1_599643.json`; gjendja me mbulim shtesë ruhet në
+`solutions/starts/hard_1_599643_headroom.json`. Komanda më sipër
+riprodhon fazën fituese nga kjo gjendje e saktë, jo të gjithë kërkimin
+eksplorues paraprak. Parametrat dhe gjurma ruhen në `solutions/hard.json`.
+
+Testet krahasojnë çdo kombinim të disa formacioneve të vogla me modelin
+e plotë, përfshirë satelitë që mbivendosen; krahasojnë kërkimin me një
+enumerim shterues, kontrollojnë hyrjet dhe riprodhueshmërinë e LP-së,
+dhe përfshijnë çiftin fitues si test regresioni.
