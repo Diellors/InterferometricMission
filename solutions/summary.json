@@ -18,8 +18,8 @@
   },
   "hard": {
     "target": -1.5,
-    "fitness": -1.5996430696014277,
-    "strict_fitness": -1.5996430696014277,
+    "fitness": -1.6032123735871506,
+    "strict_fitness": -1.6032123735871506,
     "verified": true,
     "file": "solutions/hard.json",
     "remaining": [
@@ -27,10 +27,10 @@
       40,
       40
     ],
-    "algorithm": "protected-cell-leximin-lp-v1",
+    "algorithm": "lp-witness-vectorized-pair-search-v1",
     "reproduction_start": "solutions/starts/hard_1_598453.json",
     "refinement_target": -1.6,
     "refinement_target_reached": false,
-    "seed": 12200
+    "seed": 8800
   }
 }
