@@ -1,0 +1,2 @@
+# Optional vectorized LP-witness pair search.
+numpy==2.5.5
